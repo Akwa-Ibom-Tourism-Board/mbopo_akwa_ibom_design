@@ -1,4 +1,10 @@
-import { CalendarDays, CheckCircle2, Clock, FileEdit } from "lucide-react";
+import {
+  CalendarDays,
+  CheckCircle2,
+  Clock,
+  FileEdit,
+  Flag,
+} from "lucide-react";
 import { format } from "date-fns";
 import {
   Card,
@@ -8,9 +14,11 @@ import {
   CardDescription,
 } from "@/shared/ui";
 import type { Application } from "@/features/mbopo-registration";
+import { STAGE_LABELS, STATUS_COPY } from "../utils/candidateProgress";
 import {
   StatusRow,
   StatusBadge,
+  ToneBadge,
   MetaList,
   MetaRow,
   MetaIcon,
@@ -30,6 +38,8 @@ export function ApplicationStatusCard({
 }: ApplicationStatusCardProps) {
   const submitted = application?.status === "submitted";
   const inProgress = !submitted && Boolean(application);
+  const stage = application?.stage ?? null;
+  const judgingStatus = application?.candidateStatus ?? null;
 
   const description = submitted
     ? "Your Mbopo Akwa Ibom application has been received."
@@ -59,21 +69,39 @@ export function ApplicationStatusCard({
                 ? "In progress"
                 : "Not started"}
           </StatusBadge>
+          {judgingStatus && (
+            <ToneBadge $tone={STATUS_COPY[judgingStatus].tone}>
+              {STATUS_COPY[judgingStatus].label}
+            </ToneBadge>
+          )}
         </StatusRow>
 
-        {memberSince && (
+        {(memberSince || stage) && (
           <MetaList>
-            <MetaRow>
-              <MetaIcon>
-                <CalendarDays size={15} />
-              </MetaIcon>
-              <MetaText>
-                <MetaLabel>Member since</MetaLabel>
-                <MetaValue>
-                  {format(new Date(memberSince), "d MMMM yyyy")}
-                </MetaValue>
-              </MetaText>
-            </MetaRow>
+            {stage && (
+              <MetaRow>
+                <MetaIcon>
+                  <Flag size={15} />
+                </MetaIcon>
+                <MetaText>
+                  <MetaLabel>Current stage</MetaLabel>
+                  <MetaValue>{STAGE_LABELS[stage]}</MetaValue>
+                </MetaText>
+              </MetaRow>
+            )}
+            {memberSince && (
+              <MetaRow>
+                <MetaIcon>
+                  <CalendarDays size={15} />
+                </MetaIcon>
+                <MetaText>
+                  <MetaLabel>Member since</MetaLabel>
+                  <MetaValue>
+                    {format(new Date(memberSince), "d MMMM yyyy")}
+                  </MetaValue>
+                </MetaText>
+              </MetaRow>
+            )}
           </MetaList>
         )}
       </CardContent>
