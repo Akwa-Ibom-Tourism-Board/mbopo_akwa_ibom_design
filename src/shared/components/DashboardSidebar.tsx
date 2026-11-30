@@ -1,4 +1,7 @@
-import { Bell, FileEdit, LayoutDashboard } from "lucide-react";
+import { Bell, FileEdit, LayoutDashboard, Trophy } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { useAuth } from "@/features/auth";
+import { getMyApplication } from "@/features/mbopo-registration/api";
 import { useLocation } from "react-router-dom";
 import akwaIbomLogo from "@/assets/akwa-ibom-logo-main.png";
 import ariseLogo from "@/assets/arise-logo-main.png";
@@ -25,6 +28,9 @@ const NAV_ITEMS = [
   { to: "/notifications", label: "Notifications", icon: Bell },
 ];
 
+// Only shown once the application has been submitted.
+const AUDITIONS_ITEM = { to: "/auditions", label: "Auditions", icon: Trophy };
+
 export interface DashboardSidebarProps {
   open: boolean;
   onClose: () => void;
@@ -32,6 +38,17 @@ export interface DashboardSidebarProps {
 
 export function DashboardSidebar({ open, onClose }: DashboardSidebarProps) {
   const location = useLocation();
+  const { user } = useAuth();
+  // Same cache entry the dashboard and registration pages use.
+  const { data: application } = useQuery({
+    queryKey: ["mbopo-registration", "application", user?.id],
+    queryFn: getMyApplication,
+    enabled: Boolean(user),
+  });
+  const items =
+    application?.status === "submitted"
+      ? [NAV_ITEMS[0]!, AUDITIONS_ITEM, ...NAV_ITEMS.slice(1)]
+      : NAV_ITEMS;
 
   return (
     <>
@@ -51,7 +68,7 @@ export function DashboardSidebar({ open, onClose }: DashboardSidebarProps) {
 
         <SectionLabel>Menu</SectionLabel>
         <NavList>
-          {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
+          {items.map(({ to, label, icon: Icon }) => (
             <NavItem
               key={to}
               to={to}

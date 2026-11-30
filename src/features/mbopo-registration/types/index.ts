@@ -44,6 +44,9 @@ export interface Application extends Partial<RegistrationFormValues> {
   stage?: CandidateStage | null;
   candidateStatus?: CandidateJudgingStatus | null;
   disqualificationReason?: string | null;
+  // The judging group (panel) the candidate has been placed in, if any —
+  // name only. Returned by GET /applicants/application.
+  group?: { name: string } | null;
 }
 
 export type SaveDraftInput = Partial<RegistrationFormValues>;

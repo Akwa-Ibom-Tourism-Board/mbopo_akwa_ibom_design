@@ -36,7 +36,9 @@ export function DashboardPage() {
         {applicationQuery.isLoading && (
           <LoadingText>Loading your dashboard…</LoadingText>
         )}
-        <StartRegistrationCta application={application} />
+        {!applicationQuery.isLoading && (
+          <StartRegistrationCta application={application} />
+        )}
         <CardGrid>
           <ProfileSummaryCard user={user} referenceCode={referenceCode} />
           <ApplicationStatusCard

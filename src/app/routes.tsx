@@ -10,6 +10,7 @@ import {
 } from "@/features/forgot-password";
 import { DashboardPage, ProfilePage } from "@/features/dashboard";
 import { NotificationsPage } from "@/features/notifications";
+import { AuditionsPage } from "@/features/auditions";
 import { MbopoRegistrationPage } from "@/features/mbopo-registration";
 import { TermsPage, PrivacyPage } from "@/features/legal";
 import { NotFoundPage } from "@/features/not-found";
@@ -56,6 +57,14 @@ export function AppRoutes() {
         element={
           <ProtectedRoute>
             <MbopoRegistrationPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/auditions"
+        element={
+          <ProtectedRoute>
+            <AuditionsPage />
           </ProtectedRoute>
         }
       />

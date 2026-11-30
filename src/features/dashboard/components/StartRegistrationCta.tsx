@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/shared/ui";
 import type { Application } from "@/features/mbopo-registration";
+import { useRegistrationStatus } from "@/features/registration-status";
 import { STAGE_LABELS } from "../utils/candidateProgress";
 import {
   CtaCard,
@@ -20,6 +21,23 @@ export function StartRegistrationCta({
   const stage = application?.stage ?? null;
   const judgingStatus = application?.candidateStatus ?? null;
   const stageLabel = stage ? STAGE_LABELS[stage] : null;
+  const closed = useRegistrationStatus().data?.status === "closed";
+
+  // Registration has fully closed: anyone who didn't submit can no longer
+  // start or continue — just tell them, with no button into the form.
+  if (closed && !submitted) {
+    return (
+      <CtaCard>
+        <CtaCopy>
+          <CtaTitle>Registration is closed</CtaTitle>
+          <CtaText>
+            Mbopo Akwa Ibom registration has ended, so applications can no
+            longer be started, edited or submitted. Thank you for your interest.
+          </CtaText>
+        </CtaCopy>
+      </CtaCard>
+    );
+  }
 
   let title = submitted
     ? "Review your application"
