@@ -1,4 +1,4 @@
-import styled from "styled-components";
+import styled, { type DefaultTheme } from "styled-components";
 
 export const StatusRow = styled.div`
   display: flex;
@@ -17,6 +17,40 @@ export const StatusBadge = styled.span<{ $submitted: boolean }>`
       ? theme.alpha(theme.colors.primary.DEFAULT, 0.12)
       : theme.alpha(theme.colors.highlight, 0.2)};
   color: ${({ theme, $submitted }) => ($submitted ? theme.colors.primary.DEFAULT : theme.colors.accent.DEFAULT)};
+  font-size: clamp(0.6875rem, 0.65rem + 0.1vw, 0.75rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+`;
+
+const TONE_COLORS = {
+  positive: (theme: DefaultTheme) => ({
+    bg: theme.alpha(theme.colors.primary.DEFAULT, 0.12),
+    fg: theme.colors.primary.DEFAULT,
+  }),
+  negative: (theme: DefaultTheme) => ({
+    bg: theme.alpha(theme.colors.destructive.DEFAULT, 0.12),
+    fg: theme.colors.destructive.DEFAULT,
+  }),
+  neutral: (theme: DefaultTheme) => ({
+    bg: theme.colors.muted.DEFAULT,
+    fg: theme.colors.muted.foreground,
+  }),
+};
+
+// Judging status (Active/Advanced/Disqualified/…) — a separate signal from
+// the StatusBadge above, which only ever tracks whether the form itself was
+// submitted.
+export const ToneBadge = styled.span<{
+  $tone: "positive" | "negative" | "neutral";
+}>`
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: ${({ theme }) => theme.radii.full};
+  background: ${({ theme, $tone }) => TONE_COLORS[$tone](theme).bg};
+  color: ${({ theme, $tone }) => TONE_COLORS[$tone](theme).fg};
   font-size: clamp(0.6875rem, 0.65rem + 0.1vw, 0.75rem);
   font-weight: 700;
   letter-spacing: 0.04em;

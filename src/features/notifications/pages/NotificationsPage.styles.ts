@@ -114,6 +114,9 @@ export const ItemText = styled.p`
   font-size: 0.8125rem;
   line-height: 1.6;
   color: ${({ theme }) => theme.colors.muted.foreground};
+  /* Staff-sent notifications can be several paragraphs. */
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 `;
 
 export const ItemTime = styled.span`

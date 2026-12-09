@@ -8,6 +8,15 @@ export type RegistrationPhotoUrls = Record<PhotoFieldKey, string>;
 
 export type ApplicationStatus = "draft" | "submitted";
 
+// Mirrors the backend's CandidateStage/CandidateJudgingStatus enums (see
+// its src/applicants/application/Application.ts) — both stay null until
+// submit (see submit.service.ts), which sets stage to "auditions" and
+// candidateStatus to "active" immediately, so any submitted application
+// always has both populated from then on.
+export type CandidateStage = "auditions" | "grand_finale";
+export type CandidateJudgingStatus =
+  "active" | "advanced" | "eliminated" | "disqualified" | "winner";
+
 // Mirrors the backend's Application row exactly (see its
 // src/applicants/application/Application.ts) — one table holds the
 // free-form draft fields and the five persisted media URLs together, so a
@@ -30,6 +39,14 @@ export interface Application extends Partial<RegistrationFormValues> {
   fullImageUrl?: string | null;
   fullImageUrl2?: string | null;
   videoPitchUrl?: string | null;
+  // Judging state, populated once the application is submitted (see note
+  // above) and advanced by admin/judge actions from then on.
+  stage?: CandidateStage | null;
+  candidateStatus?: CandidateJudgingStatus | null;
+  disqualificationReason?: string | null;
+  // The judging group (panel) the candidate has been placed in, if any —
+  // name only. Returned by GET /applicants/application.
+  group?: { name: string } | null;
 }
 
 export type SaveDraftInput = Partial<RegistrationFormValues>;
