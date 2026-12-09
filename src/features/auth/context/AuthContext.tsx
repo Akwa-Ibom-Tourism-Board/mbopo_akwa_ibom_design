@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { isConnectivityError } from "@/lib/http";
 import { localStore, STORAGE_KEYS } from "@/lib/storage";
 import { getCurrentUser, logout as logoutRequest } from "../api";
 import type { Session, User } from "../types";
@@ -92,10 +93,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // means the cached session was stale — fall back to anonymous rather
   // than getting stuck showing a dead "restoring" state.
   useEffect(() => {
-    if (token && sessionQuery.isError) {
+    // Only a rejected session ends it. A dropped connection or a server
+    // outage says nothing about the token, so keep the person signed in.
+    if (
+      token &&
+      sessionQuery.isError &&
+      !isConnectivityError(sessionQuery.error)
+    ) {
       logout();
     }
-  }, [token, sessionQuery.isError, logout]);
+  }, [token, sessionQuery.isError, sessionQuery.error, logout]);
 
   const status: AuthStatus = !token
     ? "anonymous"
