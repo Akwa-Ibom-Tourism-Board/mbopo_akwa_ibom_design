@@ -11,3 +11,9 @@ export const RECAPTCHA_SITE_KEY = import.meta.env.VITE_RECAPTCHA_SITE_KEY ?? "";
 // /uploads/cloudinary-signature), which hands back the cloud name along
 // with the signature itself — there's no preset, secret, or cloud name to
 // configure on the frontend at all.
+
+// Address of the public voting site, used to build each finalist's share
+// link. A trailing slash or "/voting" is dropped; links add their own path.
+export const VOTING_SITE_URL = (
+  import.meta.env.VITE_VOTING_SITE_URL ?? ""
+).replace(/(\/voting)?\/*$/, "");
