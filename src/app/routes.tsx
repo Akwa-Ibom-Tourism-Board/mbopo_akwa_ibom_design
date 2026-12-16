@@ -11,6 +11,7 @@ import {
 import { DashboardPage, ProfilePage } from "@/features/dashboard";
 import { NotificationsPage } from "@/features/notifications";
 import { AuditionsPage } from "@/features/auditions";
+import { VotingPage } from "@/features/voting";
 import { MbopoRegistrationPage } from "@/features/mbopo-registration";
 import { TermsPage, PrivacyPage } from "@/features/legal";
 import { NotFoundPage } from "@/features/not-found";
@@ -65,6 +66,14 @@ export function AppRoutes() {
         element={
           <ProtectedRoute>
             <AuditionsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/voting"
+        element={
+          <ProtectedRoute>
+            <VotingPage />
           </ProtectedRoute>
         }
       />

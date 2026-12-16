@@ -28,6 +28,7 @@ export interface Application extends Partial<RegistrationFormValues> {
   id: string;
   status: ApplicationStatus;
   referenceCode?: string | null;
+  voteCount?: number;
   submittedAt?: string | null;
   createdAt: string;
   // Legacy-only: passport photo upload was removed from the product (the

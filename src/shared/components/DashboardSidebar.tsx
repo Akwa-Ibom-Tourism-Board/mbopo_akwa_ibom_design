@@ -1,7 +1,8 @@
-import { Bell, FileEdit, LayoutDashboard, Trophy } from "lucide-react";
+import { Bell, FileEdit, Heart, LayoutDashboard, Trophy } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/features/auth";
 import { getMyApplication } from "@/features/mbopo-registration/api";
+import { isFinalist } from "@/features/voting/utils";
 import { useLocation } from "react-router-dom";
 import akwaIbomLogo from "@/assets/akwa-ibom-logo-main.png";
 import ariseLogo from "@/assets/arise-logo-main.png";
@@ -31,6 +32,9 @@ const NAV_ITEMS = [
 // Only shown once the application has been submitted.
 const AUDITIONS_ITEM = { to: "/auditions", label: "Auditions", icon: Trophy };
 
+// Only shown to Grand Finale contestants.
+const VOTING_ITEM = { to: "/voting", label: "Voting", icon: Heart };
+
 export interface DashboardSidebarProps {
   open: boolean;
   onClose: () => void;
@@ -47,7 +51,12 @@ export function DashboardSidebar({ open, onClose }: DashboardSidebarProps) {
   });
   const items =
     application?.status === "submitted"
-      ? [NAV_ITEMS[0]!, AUDITIONS_ITEM, ...NAV_ITEMS.slice(1)]
+      ? [
+          NAV_ITEMS[0]!,
+          AUDITIONS_ITEM,
+          ...(isFinalist(application) ? [VOTING_ITEM] : []),
+          ...NAV_ITEMS.slice(1),
+        ]
       : NAV_ITEMS;
 
   return (
